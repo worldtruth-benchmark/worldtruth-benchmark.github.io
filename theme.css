@@ -1,0 +1,40 @@
+:root {
+  --content-radius:14px;
+  --panel-radius:clamp(20px,2.4vw,24px);
+  --card-radius:clamp(14px,1.6vw,18px);
+  --control-radius:clamp(10px,1vw,12px);
+}
+
+.paper-home {
+  --bg:#f8f9fa;
+  --panel:#fff;
+  --panel-tint:#f1f3f4;
+  --panel-strong:#edf1f6;
+  --panel-selected:#e8f0fe;
+  --ink:#202124;
+  --muted:#5f6368;
+  --line:#dadce0;
+  --control-border:#8a96a7;
+  --accent:#1967d2;
+  --accent-bright:#4285f4;
+  --track-text:#82502e;
+  --amber-tint:#f4eae0;
+}
+.paper-home .top {
+  background:rgb(255 255 255 / 78%);color:var(--ink);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+.paper-home #resources :is(button,.study-link) {
+  background:var(--panel-selected);border:0;box-shadow:none;color:var(--ink);
+}
+.paper-home #resources :is(button,.study-link):is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--panel-selected) 86%,var(--accent-bright));
+}
+.paper-home :focus-visible {outline-color:var(--accent)}
+
+.paper-home {
+  background-color: var(--panel);
+}
+.paper-home .catalog {
+  background-color: var(--bg);
+}

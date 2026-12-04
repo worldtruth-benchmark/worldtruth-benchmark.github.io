@@ -1,0 +1,110 @@
+@font-face {
+  font-family: "WorldTruth Diagram";
+  src: url("assets/fonts/diagram-comic.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "WorldTruth Diagram Heavy";
+  src: url("assets/fonts/diagram-comic-heavy.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.diagram-page { width: 100%; container-type: inline-size; }
+.diagram-canvas {
+  --unit: calc(100cqw / 1800);
+  --ink: black;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--content-radius);
+  font-family: "WorldTruth Diagram", sans-serif;
+}
+.overview-page .diagram-canvas { aspect-ratio: 1800 / 1014; }
+.overview-page { --taxonomy-outset: 10; }
+.taxonomy-left { position: relative; right: calc(var(--taxonomy-outset) * var(--unit)); }
+.taxonomy-right { position: relative; left: calc(var(--taxonomy-outset) * var(--unit)); }
+.harness-page .diagram-canvas { aspect-ratio: 1800 / 429; }
+.diagram-drawing { position: absolute; inset: 0; }
+.harness-page .diagram-drawing { inset: calc(16 * var(--unit)) calc(20 * var(--unit)); }
+.diagram-viewport { border-radius: var(--content-radius); }
+
+.diagram-box,.diagram-label,.diagram-art,.diagram-line,.emblem-ring {
+  position: absolute;
+  left: calc(var(--x) * var(--unit));
+  top: calc(var(--y) * var(--unit));
+}
+.diagram-box,.diagram-label,.diagram-art,.diagram-line,.emblem-ring { width: calc(var(--w) * var(--unit)); }
+.diagram-box,.diagram-line,.emblem-ring,.study-teaser .diagram-art { height: calc(var(--h) * var(--unit)); }
+.diagram-box {
+  background: var(--fill, transparent);
+  border-radius: calc(var(--radius, 0) * var(--unit));
+  box-shadow: 0 0 0 calc(var(--sw, 0) * .5 * var(--unit)) var(--edge, transparent),
+    inset 0 0 0 calc(var(--sw, 0) * .5 * var(--unit)) var(--edge, transparent);
+}
+.diagram-panel { box-shadow: 0 calc(4 * var(--unit)) calc(3 * var(--unit)) #38516b25; }
+.diagram-hatching::after {
+  content: "";
+  position: absolute;
+  inset: calc(8 * var(--unit));
+  border-radius: inherit;
+  background: repeating-linear-gradient(135deg, transparent 0 calc(11.5 * var(--unit)),
+    var(--stripe) calc(11.5 * var(--unit)) calc(12.73 * var(--unit)));
+}
+.diagram-label {
+  transform: translateY(-50%);
+  font-size: calc(var(--size) * var(--unit));
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  text-align: center;
+  white-space: nowrap;
+  user-select: text;
+}
+.harness-page .diagram-label { font-size:min(1.25rem,1.695cqi); }
+.diagram-label.diagram-left { text-align: left; }
+.diagram-label.feedback-caption {
+  width: max-content;
+  transform: translate(-50%, -50%);
+  padding: .1em .45em;
+  border-radius: .28em;
+  background-color: var(--amber-tint);
+  color: var(--track-text);
+}
+.diagram-heavy { font-family: "WorldTruth Diagram Heavy", "WorldTruth Diagram", sans-serif; }
+.study-teaser .diagram-art {
+  width: calc(var(--w) * var(--unit));
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+.study-teaser .task-montage { border-radius: calc(22 * var(--unit)); }
+.emblem-ring {
+  border-radius: 50%;
+  background: conic-gradient(from -15deg, #f8b830, #40c0c0 30deg 90deg,
+    #f86078 120deg 180deg, #80b050 210deg 270deg, #f8b830 300deg);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 4.48 * var(--unit)),
+    black calc(100% - 4 * var(--unit)));
+}
+.diagram-line {
+  background: var(--ink);
+  transform-origin: 0 50%;
+  transform: translateY(-50%) rotate(var(--angle));
+}
+.diagram-flow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(1800 * var(--unit));
+  height: auto;
+  pointer-events: none;
+}
+.harness-page .diagram-flow { width: calc(1760 * var(--unit)); }
+.flow-forward { color: var(--forward); }
+.flow-feedback { color: var(--feedback); }
+.flow-rail { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; }
+.flow-dot { fill: currentColor; stroke: white; stroke-width: .8; }
+.flow-feedback .flow-dot { fill: var(--return-dot); }
+@media print, (prefers-reduced-motion: reduce) {
+  .diagram-flow .flow-dot { display: none; }
+}
